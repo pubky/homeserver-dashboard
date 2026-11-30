@@ -26,7 +26,7 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 ### Fixed
 
 - Disabling or enabling a user no longer reports an error after the homeserver did it. The homeserver answers those calls with a plain-text `Ok`, which the dashboard tried to parse as JSON.
-- "Delete by path" in the Files tab only deletes a path the homeserver lists. It reads the listing again first, accepts only `<pubky>/pub/...` entries, and refuses a path with `?`, `#`, a backslash, or a `.` or `..` segment, encoded or not. File names are shown decoded.
+- "Delete by path" in the Files tab checks the path before sending the delete, so the path deleted is the one typed. It accepts only an entry path, `<pubky>/pub/...`, and refuses one with `?`, `#`, a backslash, or a `.` or `..` segment, encoded or not, which a browser would rewrite on the way to the homeserver; a name holding one of those characters has to be given percent-encoded. After the delete the listing is read again. File names are shown decoded.
 
 ## [0.1.33]
 
